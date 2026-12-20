@@ -1,0 +1,40 @@
+SafariGemma — Safari Njema
+Copyright 2026 Ngesa N. Marvin
+
+This project is licensed under the Apache License, Version 2.0.
+See LICENSE for the full text.
+
+---
+
+NOTE ON MODEL WEIGHTS
+This Apache 2.0 license covers the source code in this repository only.
+It does NOT cover pre-trained model weights, which are distributed separately
+under their own licenses (see configs/models.yaml for per-model license details).
+
+Notably:
+- MMS-TTS-kin (facebook/mms-tts-kin) is licensed under CC BY-NC 4.0 (non-commercial).
+  It must NOT be used in commercial applications.
+- AfriqueGemma: check the upstream McGill-NLP license before use.
+- Gemma models: subject to Google's Gemma Terms of Use.
+
+---
+
+THIRD-PARTY ACKNOWLEDGMENTS
+
+This project builds on and is grateful to:
+
+- Masakhane (https://www.masakhane.io/) — pan-African NLP research community whose
+  datasets, benchmarks, and open science culture make projects like this possible.
+
+- Mozilla Common Voice (https://commonvoice.mozilla.org/) — for open speech datasets
+  including Kinyarwanda.
+
+- Google AI Edge / LiteRT — for the on-device inference runtime.
+
+- McGill-NLP / AfriqueGemma — for research on Gemma fine-tuning for African languages.
+
+- The Gemma-2-Swahili open-source community — for demonstrating what community-driven
+  African language model development looks like.
+
+- Meta MMS (Massively Multilingual Speech) — for ASR and TTS coverage of Kinyarwanda
+  and many other African languages.
