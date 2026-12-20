@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use SafariGemma in your research, please cite it as below."
+type: software
+title: "SafariGemma: Offline-First Multilingual AI for African Languages"
+abstract: >
+  SafariGemma is an open research project building offline-first speech and language AI
+  for African languages. The system is designed to operate entirely on-device — without
+  internet connectivity — making it accessible in low-connectivity environments across the continent.
+  The first application, Medina, targets English ↔ Kinyarwanda translation on Android.
+authors:
+  - family-names: "Marvin"
+    given-names: "Ngesa N."
+    email: "marvinngesa@gmail.com"
+    alias: "ngesamarvine"
+repository-code: "https://github.com/ngesamarvine/safarigemma"
+url: "https://github.com/ngesamarvine/safarigemma"
+license: Apache-2.0
+version: "0.1.0.dev0"
+date-released: "2026-12-20"
+keywords:
+  - "African languages"
+  - "low-resource NLP"
+  - "offline AI"
+  - "Kinyarwanda"
+  - "Kiswahili"
+  - "speech recognition"
+  - "machine translation"
+  - "on-device inference"
+  - "Android"
