@@ -1,0 +1,32 @@
+# TinyASR Swahili × Afrivoice training deps.
+# Target: A100, CUDA 12.1, Python 3.10-3.12.
+#
+# k2 + icefall are the fragile pieces — versions MUST match torch+CUDA.
+# Install order matters; see `make env` in the Makefile.
+#
+# 1) PyTorch (CUDA 12.1 build) — install first, from the torch index:
+#    pip install torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+#
+# 2) k2 matching torch 2.4.1 + cu121 (from the k2-fsa index):
+#    pip install k2==1.24.4.dev20240905+cuda12.1.torch2.4.1 \
+#        -f https://k2-fsa.github.io/k2/cuda.html
+#    (pick the build that matches your exact torch; the page lists all combos)
+#
+# 3) icefall (no PyPI release — install from source, no deps):
+#    git clone https://github.com/k2-fsa/icefall.git && pip install -e icefall --no-deps
+#
+# 4) the rest (this file):
+
+lhotse>=1.24
+sentencepiece>=0.2.0
+kaldialign>=0.9
+numpy<2.0
+soundfile>=0.12
+librosa>=0.10
+datasets>=2.19
+huggingface_hub>=0.24
+tqdm>=4.66
+pyyaml>=6.0
+jiwer>=3.0          # WER/CER in the eval step
+# tinyasr is only needed for the eval step's inference check (optional):
+#   pip install --only-binary=:all: tinyasr

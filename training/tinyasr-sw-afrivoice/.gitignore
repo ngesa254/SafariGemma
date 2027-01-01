@@ -1,0 +1,13 @@
+# Large / generated — never commit
+.env
+data/
+exp/
+exports/
+eval_results/
+icefall/
+*.tzf
+*.tzf.gz
+*.wav
+*.pt
+*.safetensors
+__pycache__/
