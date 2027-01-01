@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "e1",
+      "name": "SafariNjema E1",
+      "kind": "SafariNjema",
+      "size": "36.81 MB \u00b7 INT4",
+      "params": "66.53M",
+      "status": "Experimental"
+    },
+    {
+      "id": "e2",
+      "name": "SafariNjema E2",
+      "kind": "SafariNjema",
+      "size": "Pending",
+      "params": "Pending",
+      "status": "Planned"
+    },
+    {
+      "id": "e3",
+      "name": "SafariNjema E3",
+      "kind": "SafariNjema",
+      "size": "Pending",
+      "params": "Pending",
+      "status": "Planned"
+    },
+    {
+      "id": "stock",
+      "name": "Stock TinyASR ro-sq",
+      "kind": "On-device baselines",
+      "size": "Not recorded",
+      "params": "Not recorded",
+      "status": "Candidate"
+    },
+    {
+      "id": "lapkei",
+      "name": "Lapkei TinyASR",
+      "kind": "On-device baselines",
+      "size": "Not recorded",
+      "params": "Not recorded",
+      "status": "Candidate"
+    },
+    {
+      "id": "whisper-tiny",
+      "name": "Whisper Tiny",
+      "kind": "On-device baselines",
+      "size": "Not recorded",
+      "params": "Not recorded",
+      "status": "Candidate"
+    },
+    {
+      "id": "whisper-large",
+      "name": "Whisper Large v3",
+      "kind": "Larger-model baseline",
+      "size": "Not recorded",
+      "params": "Not recorded",
+      "status": "Candidate"
+    }
+  ],
+  "rows": [
+    {
+      "id": "sw-afv",
+      "language": "Kiswahili",
+      "code": "sw",
+      "dataset": "AfriVoice Swahili",
+      "split": "test",
+      "protocol": "Pending",
+      "clips": null,
+      "scores": {}
+    },
+    {
+      "id": "sw-fleurs",
+      "language": "Kiswahili",
+      "code": "sw-KE",
+      "dataset": "FLEURS",
+      "split": "test",
+      "protocol": "Pending",
+      "clips": null,
+      "scores": {}
+    },
+    {
+      "id": "rw-plan",
+      "language": "Kinyarwanda",
+      "code": "rw",
+      "dataset": "To be selected",
+      "split": "\u2014",
+      "protocol": "Pending",
+      "clips": null,
+      "scores": {}
+    },
+    {
+      "id": "luo-plan",
+      "language": "Dholuo",
+      "code": "luo",
+      "dataset": "To be selected",
+      "split": "\u2014",
+      "protocol": "Pending",
+      "clips": null,
+      "scores": {}
+    },
+    {
+      "id": "zu-plan",
+      "language": "isiZulu",
+      "code": "zu",
+      "dataset": "To be selected",
+      "split": "\u2014",
+      "protocol": "Pending",
+      "clips": null,
+      "scores": {}
+    },
+    {
+      "id": "ak-plan",
+      "language": "Akan",
+      "code": "ak",
+      "dataset": "To be selected",
+      "split": "\u2014",
+      "protocol": "Pending",
+      "clips": null,
+      "scores": {}
+    }
+  ]
+}

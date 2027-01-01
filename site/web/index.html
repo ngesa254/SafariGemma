@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafariNjema — Kiswahili speech recognition in your browser</title>
+<meta name="description" content="Offline-first Kiswahili speech recognition that runs entirely in your browser. TinyASR, INT4, no audio leaves your device.">
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<main>
+<svg class="pattern" aria-hidden="true" viewBox="0 0 400 68" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="zigzag" width="50" height="68" patternUnits="userSpaceOnUse"><rect width="50" height="68" fill="#e8d9bd"/><path d="M0 0L25 25L50 0V13L25 38L0 13Z" fill="#172b25"/><path d="M0 19L25 44L50 19V30L25 55L0 30Z" fill="#ad573d"/><path d="M0 37L25 62L50 37V48L30 68H20L0 48Z" fill="#172b25"/></pattern></defs><rect width="400" height="68" fill="url(#zigzag)"/></svg>
+<div class="content">
+<p class="backlink"><a href="../index.html">← SafariNjema research portal</a></p>
+<header><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="8" fill="#e8d9bd"/><path d="M5 8L24 27L43 8M5 18L24 37L43 18" fill="none" stroke="#163f35" stroke-width="5"/><path d="M7 39L24 22L41 39" fill="none" stroke="#b66549" stroke-width="4"/></svg><strong>SafariNjema</strong><nav class="topnav" aria-label="Site"><a href="../index.html">Home</a><a href="../benchmark.html">Benchmarks</a><a href="../models.html">Models</a><a href="../research.html">Research</a></nav><span class="tag">On-device AI</span></header>
+<h1>Intelligence that<br>speaks our languages.</h1><p class="sub">Kiswahili speech recognition</p>
+<section class="version" aria-label="Model version">
+<label for="model">Model version</label>
+<div class="version-row"><select id="model" disabled><option>Loading versions…</option></select><span class="badge" id="modelStatus">…</span></div>
+<p class="version-note" id="modelNote"></p>
+</section>
+<div class="stats"><div class="stat"><b id="statParams">—</b><small>Parameters</small></div><div class="stat"><b id="statQuant">—</b><small>Quantization</small></div><div class="stat"><b id="statSize">—</b><small>Model size</small></div></div>
+<section class="capture" aria-label="Audio capture">
+<button id="mic" class="mic" aria-label="Record your voice"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="none" stroke="#aabba4"/><g id="ornament"></g><circle cx="60" cy="60" r="36" fill="#e8d9bd"/><rect x="52" y="39" width="16" height="30" rx="8" fill="#17493e"/><path d="M45 60V63A15 15 0 0 0 75 63V60M60 78V86M50 86H70" fill="none" stroke="#17493e" stroke-width="3.5" stroke-linecap="round"/></svg></button>
+<svg class="wave" id="wave" viewBox="0 0 320 55" preserveAspectRatio="none" aria-hidden="true"><path d="M0 27.5H320" stroke="#709788" stroke-width=".5"/></svg>
+<h2 id="recordLabel">Record your voice</h2>
+<label class="upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5" stroke-linecap="round" stroke-linejoin="round"/></svg>or upload an audio file<input id="file" type="file" accept="audio/*"></label>
+<audio id="player" class="audio" controls hidden></audio><button id="transcribe" class="transcribe" disabled>Transcribe in Kiswahili</button><progress id="progress" max="1" value="0" hidden></progress><button id="cancel" class="reset" hidden>Cancel transcription</button><p class="status" id="status" role="status">Record or upload audio to get started. The model downloads when you first transcribe, then stays on this device.</p>
+</section>
+<section class="transcript"><header><span>Transcription · Kiswahili</span><span>SW</span></header><p id="transcript" lang="sw" aria-live="polite">Your Kiswahili transcript will appear here.</p><div class="actions"><button id="copy" disabled>⧉ &nbsp;Copy transcript</button><button id="export" disabled>↓ &nbsp;Export</button></div></section>
+<p class="note"><span id="versionName">TinyASR Kiswahili</span><br>Experimental research model · Audio is processed locally, nothing is uploaded<br><a id="cardLink" href="https://huggingface.co/ngesa254/TinyASR-Swahili-SafariNjema-E1" target="_blank" rel="noopener">Model card</a> · <a href="../benchmark.html">Benchmarks</a> · <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">TinyASR runtime</a> · <a href="https://github.com/ngesa254/SafariGemma" target="_blank" rel="noopener">Source</a></p>
+</div>
+<svg class="foot" viewBox="0 0 400 24" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="diamonds" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="40" height="24" fill="#e8d9bd"/><path d="M10 1L19 12L10 23L1 12ZM10 6L5 12L10 18L15 12Z" fill="#173c30" fill-rule="evenodd"/><path d="M30 1L39 12L30 23L21 12ZM30 6L25 12L30 18L35 12Z" fill="#ad573d" fill-rule="evenodd"/></pattern></defs><rect width="400" height="24" fill="url(#diamonds)"/></svg>
+</main>
+<script src="./app.js" type="module"></script>
+</body>
+</html>

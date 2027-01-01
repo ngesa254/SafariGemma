@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "default": "E1",
+  "models": [
+    {
+      "id": "E1",
+      "name": "TinyASR Kiswahili — v0.1 Smoking Break",
+      "status": "smoke test",
+      "summary": "Engineering smoke test: 20 training steps on 400 development clips. It proves the training, INT4 export and browser runtime work end to end; transcripts are not yet accurate.",
+      "released": "2027-01-01",
+      "hf_repo": "ngesa254/TinyASR-Swahili-SafariNjema-E1",
+      "revision": "48f4427df909cdd12f00d48ea83d1f3f42759d23",
+      "model_file": "TinyASR-Swahili-SafariNjema-E1.tzf.gz",
+      "model_sha256": "cda85e5d312b713f3f931f5b743d35120d7a49affa0a4a919782b72a9cfc0049",
+      "model_bytes": 36812233,
+      "vad_file": "silero_vad.onnx.gz",
+      "vad_sha256": "4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13",
+      "vad_bytes": 1936861,
+      "language_slot": "sq",
+      "parameters": 66530913,
+      "quantization": "INT4",
+      "base": "TelegramMessenger/TinyASR ro-sq",
+      "training": "RUN_MODE=smoke: 20 steps on 400 dev cuts, from the ro-sq base in the sq slot"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/dkaraush/tinyasr",
+  "commit": "39021c5372df3d311c9968583c60331e03ab097b",
+  "license": "Apache-2.0 (LICENSE-TINYASR-RUNTIME)",
+  "files": {
+    "tinyasr.wasm": {"path": "web/tinyasr.wasm", "sha256": "feaf674f85b66ff80243397f3c10f103d5eef92ffae277490601ea45af2eb0e7", "bytes": 885977},
+    "tinyasr-relaxed.wasm": {"path": "web/tinyasr-relaxed.wasm", "sha256": "02f5b68c069a71596817992adfdfeb1657e979b39fdb9463c48ecbef7acf1e1d", "bytes": 881201}
+  },
+  "note": "Single-thread builds, unmodified. The relaxed-SIMD build is used where the browser validates it (same results, faster), otherwise the plain build, as on https://dkaraush.github.io/tinyasr/web/."
+}
