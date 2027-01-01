@@ -105,5 +105,7 @@ try {
 } catch (e) {
   console.error("FAILED:", e.message); if (logs.length) console.error(logs.join("\n")); process.exitCode = 1;
 } finally {
-  ws.close(); chrome.kill(); await sleep(300); fs.rmSync(profile, { recursive: true, force: true });
+  ws.close(); const exited = new Promise((r) => chrome.once("exit", r)); chrome.kill();
+  await Promise.race([exited, sleep(3000)]);
+  try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* temp dir; the OS cleans it */ }
 }
