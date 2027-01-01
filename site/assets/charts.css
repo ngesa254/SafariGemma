@@ -1,0 +1,56 @@
+/* Preliminary-measurement charts on benchmark.html. Scoped to .prelim so the portal's own .card/.legend/table
+   styles are untouched. Light only, like the portal (a dark theme, when added, must be site-wide).
+   Emphasis form, validated with the dataviz palette validator on the portal surface #fffdf7:
+   SafariNjema clay #ad573d + reference grey #8a928e -> CVD dE 11.7, normal dE 15.9, both >= 3:1 contrast.
+   Text: ink #213c32 11.75:1, muted #68766b 4.70:1. */
+.prelim {
+  --surface-1: #fffdf7; --surface-2: #f5f1e8; --text-primary: #213c32; --text-secondary: #68766b;
+  --border: #ded8ca; --grid: #ebe5d8; --axis: #c9c0ae; --series-sn: #ad573d; --series-ref: #8a928e;
+}
+.prelim .prelim-intro { color: var(--text-secondary); margin: 0 0 14px; max-width: 860px; }
+.prelim .chart-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px 14px; margin: 0 0 16px; }
+.prelim .chart-card h3 { margin: 0; font-size: 17px; color: var(--text-primary); }
+.prelim .chart-card .sub { margin: 2px 0 10px; color: var(--text-secondary); font-size: 14px; }
+.prelim .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--text-secondary); margin: 4px 0 6px; }
+.prelim .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.prelim .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.prelim .legend i.sn { background: var(--series-sn); }
+.prelim .legend i.ref { background: var(--series-ref); }
+.prelim .chart { position: relative; width: 100%; }
+.prelim .chart svg { display: block; width: 100%; overflow: visible; font-family: inherit; }
+.prelim .chart .grid line { stroke: var(--grid); stroke-width: 1; shape-rendering: crispEdges; }
+.prelim .chart .axis-line { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
+.prelim .chart .tick { fill: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.prelim .chart .rowlabel { fill: var(--text-primary); font-size: 13px; }
+.prelim .chart .rowsub { fill: var(--text-secondary); font-size: 11px; }
+.prelim .chart .value { fill: var(--text-primary); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.prelim .chart .na { fill: var(--text-secondary); font-size: 13px; font-style: italic; }
+.prelim .chart .bar.sn { fill: var(--series-sn); }
+.prelim .chart .bar.ref { fill: var(--series-ref); }
+.prelim .chart .row { outline: none; }
+.prelim .chart .row .hit { fill: transparent; }
+.prelim .chart .row:hover .hit, .prelim .chart .row:focus .hit { fill: var(--text-primary); fill-opacity: 0.05; }
+.prelim .chart .row:focus-visible .hit { stroke: #b8863b; stroke-width: 2; }
+.prelim .tooltip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; color: var(--text-primary); box-shadow: 0 6px 24px rgba(33, 60, 50, .16); min-width: 180px; z-index: 2; }
+.prelim .tooltip b { display: block; font-size: 16px; }
+.prelim .tooltip .k { color: var(--text-secondary); }
+.prelim .tooltip .line { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.prelim .tooltip .line.sn { background: var(--series-sn); }
+.prelim .tooltip .line.ref { background: var(--series-ref); }
+.prelim .conditions { font-size: 13px; color: var(--text-secondary); margin: 8px 0 0; }
+.prelim .caveat { font-size: 13px; color: var(--text-primary); background: var(--surface-2); border-radius: 8px; padding: 8px 10px; margin: 8px 0 0; }
+.prelim .table-toggle { margin-top: 10px; background: none; border: 1px solid var(--border); color: var(--text-primary); border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+.prelim table.data { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.prelim table.data th, .prelim table.data td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.prelim table.data th { color: var(--text-secondary); font-weight: 600; }
+.prelim table.data td.num, .prelim table.data th.num { text-align: right; }
+@media (forced-colors: active) { .prelim .chart .bar.sn { fill: Highlight; } .prelim .chart .bar.ref { fill: GrayText; } }
+/* Reset the portal's global table styling (built for the wide matrix: min-width 1060px, sticky dark header,
+   cell borders, zebra rows) inside .prelim so these small tables read as plain data tables and fit phones. */
+.prelim table.data { min-width: 0; border-collapse: collapse; border-spacing: 0; }
+.prelim table.data thead { position: static; }
+.prelim table.data th, .prelim table.data td { position: static; min-width: 0; background: none; border: 0; border-bottom: 1px solid var(--border); padding: 6px 8px; font-size: 13px; line-height: 1.4; text-align: left; }
+.prelim table.data thead th { color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+.prelim table.data tbody td { color: var(--text-primary); }
+.prelim table.data td.num, .prelim table.data th.num { text-align: right; }
+.prelim .chart-card { overflow-x: auto; }

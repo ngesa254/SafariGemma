@@ -21,3 +21,11 @@ rlhf-book/
 fine_tune_whisper.ipynb
 kinyarwanda_ft_llm/
 __pycache__/
+icefall/
+lhotse/
+tinyasr-ampl0/
+afrivoices-asr/
+east-africa-omniasr/
+African-Whisper/
+Swahili-ASR/
+KinASR2025/
