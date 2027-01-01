@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "updated": "2027-01-02",
+  "references": {
+    "lapkei-tinyasr-sw": {
+      "name": "lapkeilabs/tinyasr-sw",
+      "by": "Lapkei Labs",
+      "url": "https://huggingface.co/lapkeilabs/tinyasr-sw",
+      "language_slot": "sw"
+    },
+    "telegram-ro-sq": {
+      "name": "TinyASR ro-sq, untouched",
+      "by": "Telegram (E1's starting point)",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "language_slot": "sq"
+    }
+  },
+  "groups": [
+    {
+      "id": "afv-dev-health-604",
+      "kind": "accuracy",
+      "title": "Afrivoice Swahili dev set, health domain",
+      "metric": "wer_norm",
+      "measured": "2027-01-01",
+      "conditions": "604 clips (3.3 h) from health_swahili_dev shard 0, labels cleaned of [cs] markers. tinyasr 0.2.0 native runtime, VAD on, one thread per clip, Apple M4 Pro. Metrics: normalized WER/CER (lower-cased, punctuation removed).",
+      "caveat": "A preview on one domain of the dev split, not the official test set. E1 is not scored here because it was trained on dev-split audio.",
+      "rows": [
+        {
+          "model": "E1",
+          "evaluated": false,
+          "note": "Not evaluated: E1 was trained on dev-split audio."
+        },
+        {
+          "model": "lapkei-tinyasr-sw",
+          "n": 604,
+          "wer_norm": 0.0579,
+          "wer_raw": 0.1185,
+          "cer_norm": 0.0176,
+          "punct_f1": 0.81,
+          "empty": 0,
+          "x_real_time": 19
+        },
+        {
+          "model": "telegram-ro-sq",
+          "n": 604,
+          "wer_norm": 0.9887,
+          "wer_raw": 0.9937,
+          "cer_norm": 0.9156,
+          "punct_f1": 0.55,
+          "empty": 486,
+          "x_real_time": 29
+        }
+      ]
+    },
+    {
+      "id": "web-runtime-check-4",
+      "kind": "functional",
+      "title": "Browser runtime check",
+      "metric": "wer_norm",
+      "measured": "2027-01-02",
+      "conditions": "4 clips (1.5 min) from health_swahili_dev shard 1. This site's asr-worker.js with tinyasr-relaxed.wasm (the build the site uses where the browser supports it), single thread, beam 4, run in Node 25's WebAssembly engine on an Apple M4 Pro: the same code path as the browser. WER after lower-casing and removing punctuation.",
+      "caveat": "Four clips is a functional check that the browser runtime transcribes correctly with a good model, not a benchmark. E1 may have seen these dev clips during its 20 training steps.",
+      "rows": [
+        {
+          "model": "E1",
+          "n": 4,
+          "wer_norm": 0.924,
+          "x_real_time": 23.6
+        },
+        {
+          "model": "lapkei-tinyasr-sw",
+          "n": 4,
+          "wer_norm": 0.108,
+          "x_real_time": 20.5
+        },
+        {
+          "model": "telegram-ro-sq",
+          "n": 4,
+          "wer_norm": 0.962,
+          "x_real_time": 22.8
+        }
+      ]
+    },
+    {
+      "id": "e1-colab-cpu",
+      "kind": "speed",
+      "title": "CPU speed and memory, Google Colab",
+      "measured": "2027-01-01",
+      "conditions": "20 clips (7.1 min of audio), native tinyasr 0.2.0 runtime on the Colab T4 runtime's CPU (2 vCPU). Peak RAM as reported by the process.",
+      "caveat": "Colab CPUs are not phones. Device benchmarks (Tecno, itel, Infinix class) are still to come.",
+      "rows": [
+        {
+          "model": "E1",
+          "threads": 1,
+          "x_real_time": 8.2,
+          "rtf": 0.1224,
+          "load_s": 1.03,
+          "peak_ram_mb": 140
+        },
+        {
+          "model": "E1",
+          "threads": 2,
+          "x_real_time": 8.4,
+          "rtf": 0.1189,
+          "load_s": 0.64,
+          "peak_ram_mb": 157
+        },
+        {
+          "model": "E1",
+          "threads": 4,
+          "x_real_time": 7.2,
+          "rtf": 0.1381,
+          "load_s": 0.63,
+          "peak_ram_mb": 196
+        }
+      ]
+    }
+  ]
+}
